@@ -98,6 +98,8 @@
     nodejs
 
     whatsapp-electron
+
+    lmstudio
   ];
 
   programs.hyprland = {
