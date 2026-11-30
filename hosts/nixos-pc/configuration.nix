@@ -100,6 +100,8 @@
     whatsapp-electron
 
     lmstudio
+    
+    lutris
   ];
 
   programs.hyprland = {
@@ -116,9 +118,25 @@
 
 
   hardware.graphics.enable = true;
+  # ensure proprietary driver
+  boot.blacklistedKernelModules = [ "nouveau" ];
   services.xserver.videoDrivers = [ "nvidia" ];
-  hardware.nvidia.open = true;
-  hardware.nvidia.modesetting.enable = true;
+  # ensure proprietary and performance settings and latest driver
+  boot.kernelPackages = pkgs.linuxPackages_latest;
+  hardware.nvidia = {
+    modesetting.enable = true;
+    powerManagement.enable = false;
+    powerManagement.finegrained = false;
+    open = false;
+    nvidiaSettings = true;
+    package = config.boot.kernelPackages.nvidiaPackages.latest;
+  };
+
+  # ensure sandbox paths
+  programs.nix-required-mounts = {
+    enable = true;
+    presets.nvidia-gpu.enable = true;
+  };
 
   # Do NOT change this value unless you have manually inspected all the changes it would make to your configuration,
   # and migrated your data accordingly.
