@@ -108,6 +108,12 @@
     enable = true;
   };
   programs.firefox.enable = true;
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    users.dave = ./home.nix;
+  };
   programs.steam = {
     enable = true; # Master switch, already covered in installation
     remotePlay.openFirewall = true;  # Open ports in the firewall for Steam Remote Play

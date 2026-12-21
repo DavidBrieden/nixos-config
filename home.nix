@@ -1,7 +1,6 @@
 {config, lib, pkgs, ... }:
 {
   imports = [
-    ./hypr.home.nix
   ];
 
   home = {

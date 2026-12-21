@@ -19,10 +19,5 @@
 
   users.defaultUserShell = pkgs.zsh;
 
-  # Home-Manager-Konfiguration
-  home-manager = {
-    useGlobalPkgs = true;
-    useUserPackages = true;
-    users.dave = ./home.nix;  # Pfad zur Home-Config (relativ zum common-Verzeichnis)
-  };
+  
 }
