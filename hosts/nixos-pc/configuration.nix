@@ -1,4 +1,7 @@
 { config, lib, pkgs, inputs, ... }: {
+  imports = [
+    ../../hypr.nix
+  ];
 
   # Use the GRUB 2 boot loader.
 # boot.loader.grub.enable = true;
@@ -13,26 +16,11 @@
 
   networking.hostName = "nixos-pc"; # Define your hostname.
 
-  # Configure network connections interactively with nmcli or nmtui.
-  networking.networkmanager.enable = true;
-
-  # Set your time zone.
-  time.timeZone = "Europe/Berlin";
-
   # Configure network proxy if necessary
   # networking.proxy.default = "http://user:password@proxy:port/";
   # networking.proxy.noProxy = "127.0.0.1,localhost,internal.domain";
 
-  # Select internationalisation properties.
-   services.xserver = {
-     layout = "de";
-     xkbVariant = ""; # Leave empty for standard QWERTZ
-   };
-   console.keyMap = "de";
-
-  fonts.packages = with pkgs; [
-    nerd-fonts.hack
-  ];
+  console.keyMap = "de";
 
   services.gvfs.enable = true;
   services.udisks2.enable = true;
@@ -58,55 +46,27 @@
   # Enable touchpad support (enabled default in most desktopManager).
   # services.libinput.enable = true;
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.dave = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" ]; # Enable ‘sudo’ for the user.
-  };
-
   nixpkgs.config.allowUnfree = true;
 
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
-    foot
-    wofi
-    noctalia
-    inputs.quickshell.packages.${pkgs.system}.default
     wl-clipboard
-
     grim
     feh
     swappy
     slurp
-
-    hyprpaper
-    hyprcursor
-
     nautilus
-    nnn
-
-    opencode
-
     prismlauncher
     discord
-
     spotify
     telegram-desktop
-
     python3
     nodejs
-
     whatsapp-electron
-
     lmstudio
-    
     lutris
   ];
-
-  programs.hyprland = {
-    enable = true;
-  };
   programs.firefox.enable = true;
 
   home-manager = {
