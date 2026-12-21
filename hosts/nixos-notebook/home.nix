@@ -1,7 +1,7 @@
 { config, lib, pkgs, ... }:
 {
   imports = [
-    ../../home.nix
-    ../../hypr.home.nix
+    ../../home/default.nix
+    ../../home/hypr.nix
   ];
 }

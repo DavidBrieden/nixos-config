@@ -1,6 +1,6 @@
 { config, lib, pkgs, inputs, ... }: {
   imports = [
-    ../../hypr.nix
+    ../../common/hypr.nix
   ];
 
   # Use the GRUB 2 boot loader.
