@@ -4,7 +4,7 @@
 {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-  console.keyMap = "us";
+  console.keyMap = lib.mkDefault "de";
 
   # Configure network connections interactively with nmcli or nmtui.
   networking.networkmanager.enable = true;
