@@ -14,7 +14,7 @@
       common = { config, lib, pkgs, ... }: {
         imports = [
           home-manager.nixosModules.home-manager
-          ./common.nix
+          ./common/default.nix
         ];
       };
     };
