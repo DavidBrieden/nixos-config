@@ -80,6 +80,8 @@
     swappy
     slurp
 
+    loupe
+
     hyprpaper
     hyprcursor
 
@@ -102,6 +104,12 @@
     lmstudio
     
     lutris
+
+    obsidian
+
+    f3
+
+    rusty-path-of-building
   ];
 
   programs.hyprland = {
@@ -116,6 +124,12 @@
   };
   programs.gamemode.enable = true;
 
+  services.hermes-agent = {
+    enable = true;
+#settings.model.default = "anthropic/claude-sonnet-4";
+#    environmentFiles = [ config.sops.secrets."hermes-env".path ];
+    addToSystemPackages = true;
+  };
 
   hardware.graphics.enable = true;
   # ensure proprietary driver

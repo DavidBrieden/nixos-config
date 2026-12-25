@@ -8,9 +8,10 @@
     quickshell = {
       url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
     };
+    hermes-agent.url = "github:NousResearch/hermes-agent";
   };
 
-  outputs = { self, nixpkgs, common,  ... }@inputs: {
+  outputs = { self, nixpkgs, common, hermes-agent,  ... }@inputs: {
     nixosConfigurations.nixos-pc = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = {
@@ -19,6 +20,7 @@
       };
       modules = [
         ./hardware-configuration.nix
+        hermes-agent.nixosModules.default
         common.nixosModules.common
         ./configuration.nix
       ];
