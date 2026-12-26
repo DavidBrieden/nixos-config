@@ -23,6 +23,8 @@
   services.gvfs.enable = true;
   services.udisks2.enable = true;
 
+  documentation.doc.enable = false;
+
   # Enable the X11 windowing system.
   # services.xserver.enable = true;
 
